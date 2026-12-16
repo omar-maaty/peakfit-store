@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Empty Search State Catalogue - Displays a friendly no-results message with suggestions and a link back to the full catalogue
+  Author: Omar Wael
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | No Search Results Found</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html" class="active">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
           <li><a href="cart.html">Cart (2)</a></li>
           <li><a href="login.html">Login</a></li>
@@ -31,7 +31,73 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+
+    <!-- Catalogue Header -->
+    <section class="catalogue-header" aria-labelledby="catalogue-title">
+      <h1 id="catalogue-title">Catalogue Search</h1>
+      <p>Try a different keyword or browse our available fitness categories below.</p>
+    </section>
+
+    <!-- Shared Controls Bar: Search, Filters & Sort -->
+    <section class="catalogue-controls" aria-label="Search, Filter, and Sort Products">
+      <form action="catalogue-search.html" method="get" class="catalogue-search-form" role="search">
+        <label for="search-input" class="catalogue-search-label">Search Products</label>
+        <div class="catalogue-search-field">
+          <input
+            type="text"
+            id="search-input"
+            name="q"
+            class="catalogue-search-input"
+            placeholder="Try searching for Running, Dumbbell, or Yoga Mat..."
+          >
+          <button type="submit" class="btn catalogue-search-btn">Search</button>
+        </div>
+      </form>
+
+      <div class="catalogue-filters-row">
+        <!-- Filter 1: By Category -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Category">
+          <span class="catalogue-control-label">Category:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill">All Categories</a>
+            <a href="catalogue-category.html" class="catalogue-pill">Gym Equipment</a>
+          </div>
+        </div>
+
+        <!-- Filter 2: By Price Band & Availability -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Price and Availability">
+          <span class="catalogue-control-label">Quick Filter:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue-price.html" class="catalogue-pill">Budget Friendly</a>
+            <a href="catalogue-category.html" class="catalogue-pill">In Stock Equipment</a>
+          </div>
+        </div>
+
+        <!-- Sort Control -->
+        <div class="catalogue-control-group" role="group" aria-label="Sort Products">
+          <span class="catalogue-control-label">Sort By:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill">Sort by Name (A&ndash;Z)</a>
+            <a href="catalogue-price.html" class="catalogue-pill">Sort by Price (Low to High)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State Section -->
+    <section class="catalogue-empty-state" aria-labelledby="empty-state-heading">
+      <span class="catalogue-empty-badge">0 Results Found</span>
+      <h2 id="empty-state-heading">No products found matching your search</h2>
+      <p class="catalogue-empty-text">
+        We couldn&rsquo;t find any gear matching that keyword. Double-check your spelling, try a broader term
+        like <strong>Running</strong>, <strong>Dumbbell</strong>, or <strong>Yoga Mat</strong>, or explore our full catalogue.
+      </p>
+      <div class="catalogue-empty-actions">
+        <a href="catalogue.html" class="btn">View All 8 Products</a>
+        <a href="catalogue-category.html" class="catalogue-reset-btn">Browse Gym Equipment</a>
+      </div>
+    </section>
+
   </main>
 
   <!-- Shared Footer -->

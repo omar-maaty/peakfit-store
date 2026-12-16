@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Main Sports & Fitness Catalogue - Displays all 8 products with search, category/price filters, and sorting controls
+  Author: Omar Wael
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | Sports &amp; Fitness Catalogue</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html" class="active">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
           <li><a href="cart.html">Cart (2)</a></li>
           <li><a href="login.html">Login</a></li>
@@ -31,7 +31,190 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+
+    <!-- Catalogue Header -->
+    <section class="catalogue-header" aria-labelledby="catalogue-title">
+      <h1 id="catalogue-title">PeakFit Product Catalogue</h1>
+      <p>Browse our complete collection of home gym equipment, breathable sportswear, and daily training accessories in EGP.</p>
+    </section>
+
+    <!-- Shared Controls Bar: Search, Filters & Sort -->
+    <section class="catalogue-controls" aria-label="Search, Filter, and Sort Products">
+      <form action="catalogue-search.html" method="get" class="catalogue-search-form" role="search">
+        <label for="search-input" class="catalogue-search-label">Search Products</label>
+        <div class="catalogue-search-field">
+          <input
+            type="text"
+            id="search-input"
+            name="q"
+            class="catalogue-search-input"
+            placeholder="Search dumbbells, yoga mats, running gear..."
+          >
+          <button type="submit" class="btn catalogue-search-btn">Search</button>
+        </div>
+      </form>
+
+      <div class="catalogue-filters-row">
+        <!-- Filter 1: By Category -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Category">
+          <span class="catalogue-control-label">Category:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill is-active" aria-current="page">All Categories</a>
+            <a href="catalogue-category.html" class="catalogue-pill">Gym Equipment</a>
+          </div>
+        </div>
+
+        <!-- Filter 2: By Price Band & Availability -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Price and Availability">
+          <span class="catalogue-control-label">Quick Filter:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue-price.html" class="catalogue-pill">Budget Friendly</a>
+            <a href="catalogue-category.html" class="catalogue-pill">In Stock Equipment</a>
+          </div>
+        </div>
+
+        <!-- Sort Control -->
+        <div class="catalogue-control-group" role="group" aria-label="Sort Products">
+          <span class="catalogue-control-label">Sort By:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill is-active" aria-current="page">Sort by Name (A&ndash;Z)</a>
+            <a href="catalogue-price.html" class="catalogue-pill">Sort by Price (Low to High)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Status Bar -->
+    <div class="catalogue-status-bar">
+      <h2 class="catalogue-status-heading">All Products (8 items)</h2>
+      <p class="catalogue-status-meta">Showing the full PeakFit collection in default order</p>
+    </div>
+
+    <!-- Product Grid (All 8 Official Products) -->
+    <section class="catalogue-grid" aria-label="Product List">
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-01.jpg" alt="Adjustable Dumbbell Set 20kg with cast iron plates">
+          <figcaption class="category-tag">Gym Equipment</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-01.html">Adjustable Dumbbell Set (20kg)</a></h3>
+          <p class="product-desc">Space-saving cast iron plates with secure spin-lock collars for progressive strength training.</p>
+          <div class="product-footer">
+            <span class="price">1,850 EGP</span>
+            <a href="product-01.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-02.jpg" alt="Non-Slip Pro Yoga Mat rolled out on a workout floor">
+          <figcaption class="category-tag">Gym Equipment</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-02.html">Non-Slip Pro Yoga Mat</a></h3>
+          <p class="product-desc">High-density 6mm cushioned mat with textured dual-sided grip for yoga, stretching, and core work.</p>
+          <div class="product-footer">
+            <span class="price">450 EGP</span>
+            <a href="product-02.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-03.jpg" alt="Heavy-duty steel Pull-Up Doorway Bar with foam grips">
+          <figcaption class="category-tag">Gym Equipment</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-03.html">Pull-Up Doorway Bar</a></h3>
+          <p class="product-desc">Heavy-duty steel frame with padded multi-grip handles that fits standard doorframes with no screws.</p>
+          <div class="product-footer">
+            <span class="price">620 EGP</span>
+            <a href="product-03.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-04.jpg" alt="Navy Blue Dry-Fit Training T-Shirt">
+          <figcaption class="category-tag">Sportswear</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-04.html">Dry-Fit Training T-Shirt</a></h3>
+          <p class="product-desc">Ultra-lightweight breathable polyester blend engineered to wick sweat during intense workouts.</p>
+          <div class="product-footer">
+            <span class="price">380 EGP</span>
+            <a href="product-04.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-05.jpg" alt="Athletic Flex Running Shorts with breathable side panels">
+          <figcaption class="category-tag">Sportswear</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-05.html">Flex Running Shorts</a></h3>
+          <p class="product-desc">Four-way stretch fabric with an elastic drawstring waist and zippered side pockets for daily runs.</p>
+          <div class="product-footer">
+            <span class="price">340 EGP</span>
+            <a href="product-05.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-06.jpg" alt="AeroStride Running Shoes with cushioned sole">
+          <figcaption class="category-tag">Sportswear</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-06.html">AeroStride Running Shoes</a></h3>
+          <p class="product-desc">Responsive foam midsole and breathable mesh upper for road running and daily cardio.</p>
+          <div class="product-footer">
+            <span class="price">1,650 EGP</span>
+            <a href="product-06.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-07.jpg" alt="Insulated Gym Shaker Bottle with leak-proof flip lid">
+          <figcaption class="category-tag">Accessories</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-07.html">Insulated Gym Shaker Bottle</a></h3>
+          <p class="product-desc">BPA-free 700ml leak-proof shaker with stainless mixing whisk to keep shakes cold for hours.</p>
+          <div class="product-footer">
+            <span class="price">220 EGP</span>
+            <a href="product-07.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-08.jpg" alt="Padded Weightlifting Gloves with adjustable wrist wraps">
+          <figcaption class="category-tag">Accessories</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-08.html">Padded Weightlifting Gloves</a></h3>
+          <p class="product-desc">Reinforced anti-slip palm padding and breathable mesh back with wrist support for heavy lifts.</p>
+          <div class="product-footer">
+            <span class="price">290 EGP</span>
+            <a href="product-08.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
   </main>
 
   <!-- Shared Footer -->

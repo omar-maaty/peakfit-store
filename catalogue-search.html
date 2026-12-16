@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Catalogue Search Results - Displays matching products for the keyword "Running" and links secondary searches to the empty state
+  Author: Omar Wael
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | Search Results for "Running"</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="catalogue.html">Catalogue</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalogue.html" class="active">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
           <li><a href="cart.html">Cart (2)</a></li>
           <li><a href="login.html">Login</a></li>
@@ -31,7 +31,104 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+
+    <!-- Catalogue Header -->
+    <section class="catalogue-header" aria-labelledby="catalogue-title">
+      <h1 id="catalogue-title">Catalogue Search Results</h1>
+      <p>Use the search bar or quick filters below to narrow down your PeakFit gear.</p>
+    </section>
+
+    <!-- Shared Controls Bar: Search Form points to catalogue-empty.html to demonstrate the empty state -->
+    <section class="catalogue-controls" aria-label="Search, Filter, and Sort Products">
+      <form action="catalogue-empty.html" method="get" class="catalogue-search-form" role="search">
+        <label for="search-input" class="catalogue-search-label">Search Products</label>
+        <div class="catalogue-search-field">
+          <input
+            type="text"
+            id="search-input"
+            name="q"
+            class="catalogue-search-input"
+            value="Running"
+            placeholder="Try another search term..."
+          >
+          <button type="submit" class="btn catalogue-search-btn">Search</button>
+        </div>
+      </form>
+
+      <div class="catalogue-filters-row">
+        <!-- Filter 1: By Category -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Category">
+          <span class="catalogue-control-label">Category:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill">All Categories</a>
+            <a href="catalogue-category.html" class="catalogue-pill">Gym Equipment</a>
+          </div>
+        </div>
+
+        <!-- Filter 2: By Price Band & Availability -->
+        <div class="catalogue-control-group" role="group" aria-label="Filter by Price and Availability">
+          <span class="catalogue-control-label">Quick Filter:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue-price.html" class="catalogue-pill">Budget Friendly</a>
+            <a href="catalogue-category.html" class="catalogue-pill">In Stock Equipment</a>
+          </div>
+        </div>
+
+        <!-- Sort Control -->
+        <div class="catalogue-control-group" role="group" aria-label="Sort Products">
+          <span class="catalogue-control-label">Sort By:</span>
+          <div class="catalogue-pill-list">
+            <a href="catalogue.html" class="catalogue-pill">Sort by Name (A&ndash;Z)</a>
+            <a href="catalogue-price.html" class="catalogue-pill">Sort by Price (Low to High)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Results Status Bar -->
+    <div class="catalogue-status-bar catalogue-status-highlight">
+      <div>
+        <h2 class="catalogue-status-heading">Showing search results for "Running"</h2>
+        <p class="catalogue-status-meta">2 matching products found in the PeakFit store</p>
+      </div>
+      <a href="catalogue.html" class="catalogue-reset-btn">Clear Search</a>
+    </div>
+
+    <!-- Matching Product Grid (Only Products Matching "Running": 05 & 06) -->
+    <section class="catalogue-grid" aria-label="Matching Search Results">
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-05.jpg" alt="Athletic Flex Running Shorts with breathable side panels">
+          <figcaption class="category-tag">Sportswear</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-05.html">Flex Running Shorts</a></h3>
+          <p class="product-desc">Four-way stretch fabric with an elastic drawstring waist and zippered side pockets for daily runs.</p>
+          <div class="product-footer">
+            <span class="price">340 EGP</span>
+            <a href="product-05.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <figure class="product-thumb">
+          <img src="images/product-06.jpg" alt="AeroStride Running Shoes with cushioned sole">
+          <figcaption class="category-tag">Sportswear</figcaption>
+        </figure>
+        <div class="product-info">
+          <h3><a href="product-06.html">AeroStride Running Shoes</a></h3>
+          <p class="product-desc">Responsive foam midsole and breathable mesh upper for road running and daily cardio.</p>
+          <div class="product-footer">
+            <span class="price">1,650 EGP</span>
+            <a href="product-06.html" class="btn">View Details</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
   </main>
 
   <!-- Shared Footer -->

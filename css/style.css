@@ -533,6 +533,393 @@ main {
 
 
 /* [Omar Wael: Catalogue & Filters] */
+.catalogue-header {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalogue-header h1 {
+  font-size: 1.9rem;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+  line-height: 1.25;
+}
+
+.catalogue-header p {
+  color: var(--text-muted);
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+/* Shared Search, Filter & Sort Toolbar (Flexbox) */
+.catalogue-controls {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.catalogue-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.catalogue-search-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.catalogue-search-field {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.catalogue-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.catalogue-search-input:hover {
+  border-color: var(--primary);
+  background-color: var(--surface);
+}
+
+.catalogue-search-input:focus {
+  border-color: var(--primary);
+  background-color: var(--surface);
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.catalogue-search-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.catalogue-search-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.catalogue-search-btn:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.catalogue-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.catalogue-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  min-width: 0;
+}
+
+.catalogue-control-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.catalogue-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.catalogue-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.catalogue-pill:hover {
+  background-color: #eff6ff;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.catalogue-pill:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.catalogue-pill.is-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.catalogue-pill.is-active:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+/* Status & Active Filter Banner (Flexbox) */
+.catalogue-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.catalogue-status-highlight {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.catalogue-status-heading {
+  font-size: 1.2rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.catalogue-status-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.catalogue-reset-btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.catalogue-reset-btn:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.catalogue-reset-btn:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Catalogue Product Cards Grid (CSS Grid + Card Flexbox Alignment) */
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.catalogue-grid .product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.catalogue-grid .product-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px -4px rgba(15, 23, 42, 0.12);
+}
+
+.catalogue-grid .product-card:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+}
+
+.catalogue-grid .product-thumb img {
+  max-width: 100%;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.catalogue-grid .product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.catalogue-grid .product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.catalogue-grid .product-card .btn:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Empty Search State */
+.catalogue-empty-state {
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.catalogue-empty-badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.catalogue-empty-state h2 {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.catalogue-empty-text {
+  max-width: 540px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.catalogue-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Catalogue Responsive Breakpoints (Tablet <= 768px & Mobile <= 540px / 375px) */
+@media (max-width: 768px) {
+  .catalogue-header {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .catalogue-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .catalogue-controls {
+    padding: 1.25rem;
+  }
+
+  .catalogue-filters-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .catalogue-header {
+    padding: 1.2rem 1rem;
+  }
+
+  .catalogue-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .catalogue-controls {
+    padding: 1rem;
+  }
+
+  .catalogue-search-field {
+    flex-direction: column;
+  }
+
+  .catalogue-search-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .catalogue-status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .catalogue-reset-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .catalogue-empty-state {
+    padding: 2rem 1.15rem;
+  }
+
+  .catalogue-empty-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .catalogue-empty-actions .btn,
+  .catalogue-empty-actions .catalogue-reset-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
 
 /* [Omar Hossam: Product Details] */
 
