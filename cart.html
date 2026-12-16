@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Cart Page - Selected products, quantities, line totals and grand total
+  Author: Omar Soliman
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | Your Cart</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,10 +19,10 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="catalogue.html">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
-          <li><a href="cart.html">Cart (2)</a></li>
+          <li><a href="cart.html" class="active">Cart (2)</a></li>
           <li><a href="login.html">Login</a></li>
         </ul>
       </nav>
@@ -31,7 +31,53 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+    <h1 class="page-title">Your Cart</h1>
+    <div class="table-wrapper">
+      <table class="guide-table cart-table">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Line total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cart-product">
+                <img src="images/product-01.jpg" alt="Adjustable Dumbbell Set 20kg" width="72" height="72">
+                <a href="product-01.html" class="text-link">Adjustable Dumbbell Set (20kg)</a>
+              </div>
+            </td>
+            <td>1,850 EGP</td>
+            <td>1</td>
+            <td>1,850 EGP</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cart-product">
+                <img src="images/product-07.jpg" alt="Insulated Gym Shaker Bottle" width="72" height="72">
+                <a href="product-07.html" class="text-link">Insulated Gym Shaker Bottle</a>
+              </div>
+            </td>
+            <td>220 EGP</td>
+            <td>2</td>
+            <td>440 EGP</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Grand total</th>
+            <td>2,290 EGP</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="cart-actions">
+      <a href="catalogue.html" class="text-link">&larr; Continue shopping</a>
+      <a href="checkout.html" class="btn">Proceed to Checkout</a>
+    </div>
   </main>
 
   <!-- Shared Footer -->

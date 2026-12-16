@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Confirmation Page - Thank you message, order number and delivery method
+  Author: Omar Soliman
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | Order Confirmed</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="catalogue.html">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
           <li><a href="cart.html">Cart (2)</a></li>
@@ -31,7 +31,19 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+    <section class="form-card confirmation-card">
+      <h1>Thank you for your order!</h1>
+      <p class="form-intro">Your order has been received.</p>
+      <dl class="order-details">
+        <dt>Order number</dt>
+        <dd>PF-2026-1042</dd>
+        <dt>Delivery method</dt>
+        <dd>Standard home delivery</dd>
+        <dt>Delivery time</dt>
+        <dd>2&ndash;3 business days in Greater Cairo and the Delta, 3&ndash;5 business days in Upper Egypt and coastal cities</dd>
+      </dl>
+      <a href="index.html" class="btn">Back to Home</a>
+    </section>
   </main>
 
   <!-- Shared Footer -->

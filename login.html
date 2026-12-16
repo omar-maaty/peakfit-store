@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
   Team Name: PeakFit Team
-  Page Purpose: [وظيفة الصفحة هنا]
-  Author: [اسم الطالب المسؤول عن الصفحة]
+  Page Purpose: Login Page - Sign-in form with HTML5 validation
+  Author: Omar Soliman
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeakFit | Page Title</title>
+  <title>PeakFit | Login</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,11 +19,11 @@
       <a href="index.html" class="logo">PeakFit</a>
       <nav class="main-nav" aria-label="Main Navigation">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="catalogue.html">Catalogue</a></li>
           <li><a href="about.html">About &amp; Guide</a></li>
           <li><a href="cart.html">Cart (2)</a></li>
-          <li><a href="login.html">Login</a></li>
+          <li><a href="login.html" class="active">Login</a></li>
         </ul>
       </nav>
     </div>
@@ -31,7 +31,22 @@
 
   <!-- Main Page Content -->
   <main class="container">
-    <!-- المحتوى بيتكتب هنا -->
+    <section class="form-card">
+      <h1>Log In</h1>
+      <p class="form-intro">Sign in to your PeakFit account.</p>
+      <form action="index.html" method="get">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-block">Log In</button>
+      </form>
+      <p class="form-switch">New to PeakFit? <a href="register.html" class="text-link">Create an account</a></p>
+    </section>
   </main>
 
   <!-- Shared Footer -->
